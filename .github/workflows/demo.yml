@@ -1,0 +1,17 @@
+name: demo
+on: workflow_dispatch
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: unzip -q reel-studio-kit.zip
+      - run: npm install && npm run demo
+        working-directory: reel-studio-kit
+      - uses: actions/upload-artifact@v4
+        with:
+          name: demo-video
+          path: reel-studio-kit/out/Demo.mp4
