@@ -106,6 +106,7 @@ jobs:
       - name: Captions and render
         working-directory: reel-studio-kit
         run: |
+          cp ../stick.tsx src/reels/cooper/Reel.tsx
           npm run setup:captions
           npm run sync -- cooper --lang en
           npm run render -- cooper
