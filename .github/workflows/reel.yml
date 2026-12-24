@@ -10,6 +10,7 @@ jobs:
           node-version: 22
       - name: Build reel files
         run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
           unzip -q reel-studio-kit.zip
           AUDIO=$(ls | grep -iE '\.(m4a|mp3|wav|aac|ogg|opus|amr|3gp|flac|mp4)$' | head -1)
           if [ -z "$AUDIO" ]; then echo "Recording not found in repo"; exit 1; fi
