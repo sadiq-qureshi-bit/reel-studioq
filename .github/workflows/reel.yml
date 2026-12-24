@@ -1,0 +1,112 @@
+name: reel
+on: workflow_dispatch
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build reel files
+        run: |
+          unzip -q reel-studio-kit.zip
+          AUDIO=$(ls | grep -iE '\.(m4a|mp3|wav|aac|ogg|opus|amr|3gp|flac|mp4)$' | head -1)
+          if [ -z "$AUDIO" ]; then echo "Recording not found in repo"; exit 1; fi
+          echo "Using: $AUDIO"
+          cp "$AUDIO" voice-input
+          cd reel-studio-kit
+          npm install
+          node tools/new-reel.mjs cooper
+          ffmpeg -y -i ../voice-input -vn -ac 1 -ar 44100 public/reels/cooper/vo.wav
+          cat > projects/cooper/captions.txt <<'TXT'
+          A man jumped out of a jet with $200,000. And nobody knows who he was.
+          It was the night before Thanksgiving, 1971. A man in a business suit bought a twenty-dollar plane ticket. He called himself Dan Cooper.
+          During the flight, he said he would blow up the plane. He wanted two hundred thousand dollars and four parachutes.
+          In Seattle, he got them. He let the passengers go. Then he ordered the crew back into the sky, heading for Mexico.
+          A little after eight p.m., somewhere between Seattle and Reno, he opened the back of the plane and jumped. Into the dark. Into freezing rain.
+          The FBI launched a huge manhunt. Five years later, they had looked at more than eight hundred suspects. No Cooper.
+          Then in 1980, an eight-year-old boy found bundles of old twenty-dollar bills beside the Columbia River. The serial numbers matched the ransom.
+          But where was the rest? And where was Cooper?
+          In 2016, the FBI stopped actively investigating. The mystery is still unsolved.
+          So what do you think? Did he survive? Comment yes or no.
+          TXT
+          cat > src/reels/cooper/Reel.tsx <<'TSX'
+          import React from "react";
+          import { brand as myBrand } from "../../brand";
+          import { PRESETS } from "../../presets";
+          import { Avatar } from "../../avatars/Avatar";
+          import { useMouth } from "../../avatars/useMouth";
+          import { Card, EndCard, Karaoke, Line, ReelFrame, SceneBlock, Title, type ReelProps } from "../../components";
+          import { AVATAR_BOX, CAPTION_BOTTOM, SAFE, SAFE_BOX } from "../../layout";
+          import { timing } from "../../timing";
+          import mouth from "../../../public/reels/cooper/mouth.json";
+          import words from "../../../public/reels/cooper/captions.words.json";
+
+          const t = timing(words);
+          export const durationInFrames = t.duration();
+
+          // [first word of scene, which occurrence, fallback second, title, lines]
+          const SCENES: [string, number, number, string, string[]][] = [
+            ["A", 0, 0, "Who jumped?", ["$200,000", "Never identified"]],
+            ["It", 0, 5, "Nov. 24, 1971", ["Business suit", "$20 ticket", "Dan Cooper"]],
+            ["During", 0, 14, "The threat", ["A bomb", "$200,000", "4 parachutes"]],
+            ["In", 1, 21, "Seattle", ["Cash delivered", "Passengers freed", "Next: Mexico"]],
+            ["A", 5, 28, "The jump", ["After 8 p.m.", "Seattle to Reno", "Freezing rain"]],
+            ["The", 9, 37, "Manhunt", ["800+ suspects", "No Cooper"]],
+            ["Then", 1, 45, "1980", ["A boy, age 8", "Old $20 bills", "Serials matched"]],
+            ["But", 0, 54, "Where is he?", ["Most cash: missing"]],
+            ["In", 3, 58, "2016", ["FBI steps back", "Still unsolved"]],
+          ];
+
+          export const Reel: React.FC<ReelProps> = ({ brand = PRESETS.boldDark ?? myBrand, debugSafeZones, probe }) => {
+            const m = useMouth(mouth, words);
+            const b = { ...brand, handle: "" };
+            const starts = SCENES.map((s, i) => (i === 0 ? 0 : t.atText(s[0], s[2], s[1])));
+            const cta = t.atText("So", 65, 0);
+            return (
+              <ReelFrame brand={b} audio="reels/cooper/vo.wav" debugSafeZones={debugSafeZones} probe={probe}>
+                {SCENES.map((s, i) => {
+                  const from = starts[i];
+                  const to = starts[i + 1] ?? cta;
+                  const step = Math.floor((to - from) / (s[4].length + 1));
+                  return (
+                    <SceneBlock key={i} name={"s" + i} from={from} to={to}>
+                      <div style={{ position: "absolute", left: SAFE_BOX.x, top: SAFE.top + 20, width: SAFE_BOX.width }}>
+                        <Title text={s[3]} at={from} size={96} showHandle={false} />
+                        <div style={{ height: 36 }} />
+                        <Card at={from + 6}>
+                          {s[4].map((line, j) => (
+                            <Line key={j} first={j === 0} at={from + 8 + j * step}>{line}</Line>
+                          ))}
+                        </Card>
+                      </div>
+                    </SceneBlock>
+                  );
+                })}
+                <SceneBlock name="end" from={cta} to={durationInFrames}>
+                  <div style={{ position: "absolute", left: SAFE_BOX.x, top: 300, width: SAFE_BOX.width }}>
+                    <EndCard keyword="YES / NO" lead="Did he survive?" sub="Tell us why" at={cta} />
+                  </div>
+                </SceneBlock>
+                <div style={{ position: "absolute", left: AVATAR_BOX.x, top: AVATAR_BOX.y }}>
+                  <Avatar style="flat" mouth={m} cues={[]} size={AVATAR_BOX.size} />
+                </div>
+                <div style={{ position: "absolute", left: SAFE_BOX.x, width: SAFE_BOX.width, bottom: CAPTION_BOTTOM }}>
+                  <Karaoke words={words} perChunk={4} keywords={["Cooper", "FBI", "jumped"]} />
+                </div>
+              </ReelFrame>
+            );
+          };
+          TSX
+      - name: Captions and render
+        working-directory: reel-studio-kit
+        run: |
+          npm run setup:captions
+          npm run sync -- cooper --lang en
+          npm run render -- cooper
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cooper-reel
+          path: reel-studio-kit/out/cooper.mp4
+          
