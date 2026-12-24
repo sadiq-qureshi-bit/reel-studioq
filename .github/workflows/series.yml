@@ -14,7 +14,7 @@ jobs:
       - name: Render episode
         run: |
           sudo apt-get update && sudo apt-get install -y ffmpeg
-          AUDIO=$(ls | grep -iE '^voice.*\.(m4a|mp3|wav|aac|ogg|opus|amr|3gp|flac|mp4)$' | head -1)
+          AUDIO=$(ls | grep -iE '^(voice|day).*\.(m4a|mp3|wav|aac|ogg|opus|amr|3gp|flac|mp4)$' | head -1)
           if [ -z "$AUDIO" ]; then echo "Upload a recording whose name starts with voice"; exit 1; fi
           cp "$AUDIO" voice-input
           unzip -q reel-studio-kit.zip
