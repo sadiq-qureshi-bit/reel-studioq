@@ -1,0 +1,108 @@
+{
+  "title": "NIGHT 3 — THE OTHER ELI",
+  "episode": "NIGHT 3",
+  "resolution": {
+    "width": 1080,
+    "height": 1920
+  },
+  "fps": 24,
+  "duration_seconds": 76,
+  "voice": {
+    "name": "en-US-GuyNeural",
+    "rate": "-8%",
+    "pitch": "-4Hz"
+  },
+  "narration": "At 3:07 in the morning, Eli heard his own voice coming from the empty hallway. It whispered his name. He checked his phone. No calls. No messages. Then a new notification appeared. It was from his mother. The message said: Do not open the door. Whatever is standing outside is not your brother. Eli froze. From the other side of the door, someone gently tapped three times. Then his own voice spoke again. You left me in the woods. Eli stepped back. The hallway light flickered, and a shadow appeared beneath the door. It was standing on the wrong side of the light. His phone began recording by itself. On the screen, the camera showed Eli standing in the hallway. But the real Eli was still beside the bedroom door. The figure in the phone slowly raised its hand. Eli did not move. The figure smiled. Then the phone displayed one final message: I found the way back. The handle began to turn. Eli looked toward the dark window. His reflection was already smiling. NIGHT THREE.",
+  "scenes": [
+    {
+      "start": 0,
+      "end": 8,
+      "location": "bedroom",
+      "caption": "3:07 AM. ELI HEARD HIS OWN VOICE.",
+      "accent": "3:07 AM",
+      "narration": "At 3:07 in the morning, Eli heard his own voice coming from the empty hallway.",
+      "action": "wake",
+      "light": "phone"
+    },
+    {
+      "start": 8,
+      "end": 16,
+      "location": "hallway",
+      "caption": "IT WHISPERED HIS NAME.",
+      "accent": "HIS NAME",
+      "narration": "It whispered his name. He checked his phone. No calls. No messages.",
+      "action": "listen",
+      "light": "flicker"
+    },
+    {
+      "start": 16,
+      "end": 25,
+      "location": "phone",
+      "caption": "A MESSAGE FROM MOM.",
+      "accent": "FROM MOM",
+      "narration": "Then a new notification appeared. It was from his mother.",
+      "action": "message",
+      "light": "phone"
+    },
+    {
+      "start": 25,
+      "end": 34,
+      "location": "door",
+      "caption": "DO NOT OPEN THE DOOR.",
+      "accent": "DO NOT",
+      "narration": "The message said: Do not open the door. Whatever is standing outside is not your brother.",
+      "action": "door",
+      "light": "underdoor"
+    },
+    {
+      "start": 34,
+      "end": 43,
+      "location": "hallway",
+      "caption": "THREE SOFT TAPS.",
+      "accent": "THREE",
+      "narration": "Eli froze. From the other side of the door, someone gently tapped three times.",
+      "action": "tap",
+      "light": "flicker"
+    },
+    {
+      "start": 43,
+      "end": 52,
+      "location": "phone",
+      "caption": "THE CAMERA SAW SOMEONE ELSE.",
+      "accent": "SOMEONE ELSE",
+      "narration": "His phone began recording by itself. On the screen, the camera showed Eli standing in the hallway. But the real Eli was still beside the bedroom door.",
+      "action": "camera",
+      "light": "phone"
+    },
+    {
+      "start": 52,
+      "end": 62,
+      "location": "window",
+      "caption": "THE FIGURE WAS SMILING.",
+      "accent": "SMILING",
+      "narration": "The figure in the phone slowly raised its hand. Eli did not move. The figure smiled.",
+      "action": "reflection",
+      "light": "window"
+    },
+    {
+      "start": 62,
+      "end": 71,
+      "location": "door",
+      "caption": "I FOUND THE WAY BACK.",
+      "accent": "WAY BACK",
+      "narration": "Then the phone displayed one final message: I found the way back. The handle began to turn.",
+      "action": "turn",
+      "light": "underdoor"
+    },
+    {
+      "start": 71,
+      "end": 76,
+      "location": "black",
+      "caption": "NIGHT 3",
+      "accent": "NIGHT 3",
+      "narration": "Eli looked toward the dark window. His reflection was already smiling. NIGHT THREE.",
+      "action": "end",
+      "light": "none"
+    }
+  ]
+}
