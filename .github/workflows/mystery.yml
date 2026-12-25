@@ -1,0 +1,34 @@
+name: mystery
+on: workflow_dispatch
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Render episode
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          AUDIO=$(ls | grep -iE '^mystery.*\.(m4a|mp3|wav|aac|ogg|opus|amr|3gp|flac|mp4)$' | head -1)
+          if [ -z "$AUDIO" ]; then echo "Upload a recording whose name starts with mystery"; exit 1; fi
+          cp "$AUDIO" voice-input
+          unzip -q reel-studio-kit.zip
+          cd reel-studio-kit
+          npm install
+          node tools/new-reel.mjs cooper
+          cp ../mystery.tsx src/reels/cooper/Reel.tsx
+          grep -E '^  \["' ../mystery.tsx | sed -E 's/^  \["([^"]*)".*/\1/' > projects/cooper/captions.txt
+          ffmpeg -y -i ../voice-input -vn -ac 1 -ar 44100 public/reels/cooper/vo.wav
+          npm run setup:captions
+          npm run sync -- cooper --lang en
+          npm run render -- cooper
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mystery-video
+          path: reel-studio-kit/out/cooper.mp4
+          
