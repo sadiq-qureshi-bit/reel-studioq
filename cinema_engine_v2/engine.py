@@ -60,53 +60,80 @@ def stroke(draw,pts,color,width):
     for x,y in (pts[0],pts[-1]): draw.ellipse((x-r,y-r,x+r,y+r),fill=color)
 
 def human(draw,x,foot,t,action="walk",scale=1.0,color=WHITE):
-    s=scale; walk=math.sin(t*6); bob=math.sin(t*6+.4)*3*s if action in ("walk","run") else math.sin(t*2)*1.5*s
-    r=19*s; hy=foot-185*s+bob
-    draw.ellipse((x-r,hy-r,x+r,hy+r),fill=color)
-    sh=(x,foot-142*s+bob); hip=(x,foot-72*s+bob)
-    stroke(draw,[sh,hip],color,10*s)
-    if action in ("walk","run"):
-        stride=(42 if action=="run" else 25)*s
-        stroke(draw,[hip,(x-stride*walk,foot-37*s),(x-stride*1.45*walk,foot)],color,9*s)
-        stroke(draw,[hip,(x+stride*walk,foot-35*s),(x+stride*1.45*walk,foot)],color,9*s)
-        le=(x-30*s,foot-112*s+walk*9*s); re=(x+34*s,foot-105*s-walk*9*s)
-        stroke(draw,[sh,le,(le[0]-12*s,le[1]+22*s)],color,8*s)
-        stroke(draw,[sh,re,(re[0]+14*s,re[1]+20*s)],color,8*s)
+    # Eli: consistent round-headed protagonist, readable face and dark teal hoodie.
+    s=scale; moving=action in ("walk","run")
+    stride=(38 if action=="run" else 25)*s
+    phase=math.sin(t*6.4); bob=(math.sin(t*6.4+.4)*4*s if moving else math.sin(t*2.1)*1.7*s)
+    hx=x+math.sin(t*1.2)*2*s; hy=foot-187*s+bob; r=21*s
+    ink=(8,13,25,255); hoodie=(20,53,67,255); seam=(83,139,153,255)
+    # hoodie torso with shoulder shape and hem
+    draw.rounded_rectangle((hx-22*s,foot-151*s+bob,hx+22*s,foot-72*s+bob),
+        radius=int(12*s),fill=hoodie,outline=color,width=max(2,int(3*s)))
+    draw.arc((hx-14*s,foot-160*s+bob,hx+14*s,foot-128*s+bob),180,360,fill=seam,width=max(2,int(2*s)))
+    draw.line((hx,foot-137*s+bob,hx,foot-83*s+bob),fill=seam,width=max(1,int(2*s)))
+    # neck and clearly defined face
+    draw.rectangle((hx-6*s,hy+15*s,hx+6*s,foot-148*s+bob),fill=(222,226,231,255))
+    draw.ellipse((hx-r,hy-r,hx+r,hy+r),fill=(245,247,250,255),outline=(186,197,208,255),width=max(1,int(2*s)))
+    eye_y=hy-2*s
+    draw.ellipse((hx-9*s,eye_y-2*s,hx-5*s,eye_y+3*s),fill=ink)
+    draw.ellipse((hx+5*s,eye_y-2*s,hx+9*s,eye_y+3*s),fill=ink)
+    draw.arc((hx-8*s,hy+3*s,hx+8*s,hy+13*s),10,170,fill=(65,75,88,255),width=max(1,int(2*s)))
+    draw.arc((hx-12*s,hy-12*s,hx-2*s,hy-5*s),190,330,fill=(65,75,88,255),width=max(1,int(2*s)))
+    draw.arc((hx+2*s,hy-12*s,hx+12*s,hy-5*s),210,350,fill=(65,75,88,255),width=max(1,int(2*s)))
+    sh=(hx,foot-143*s+bob); hip=(hx,foot-75*s+bob)
+    # articulated limbs with joint dots and consistent rounded strokes
+    if moving:
+        legs=[(hx-stride*phase,foot-37*s),(hx-stride*1.35*phase,foot)]
+        legs2=[(hx+stride*phase,foot-35*s),(hx+stride*1.35*phase,foot)]
+        stroke(draw,[hip,legs[0],legs[1]],color,9*s); stroke(draw,[hip,legs2[0],legs2[1]],color,9*s)
+        a=(hx-28*s,foot-116*s+phase*9*s); b=(hx+29*s,foot-112*s-phase*9*s)
+        stroke(draw,[sh,a,(a[0]-12*s,a[1]+24*s)],color,8*s)
+        stroke(draw,[sh,b,(b[0]+12*s,b[1]+24*s)],color,8*s)
     elif action=="shush":
-        stroke(draw,[hip,(x-20*s,foot-36*s),(x-22*s,foot)],color,9*s)
-        stroke(draw,[hip,(x+24*s,foot-32*s),(x+25*s,foot)],color,9*s)
-        stroke(draw,[sh,(x-40*s,foot-113*s)],color,8*s)
-        stroke(draw,[sh,(x+22*s,foot-118*s),(x+4*s,foot-168*s)],color,8*s)
+        stroke(draw,[hip,(hx-20*s,foot-35*s),(hx-23*s,foot)],color,9*s)
+        stroke(draw,[hip,(hx+21*s,foot-35*s),(hx+25*s,foot)],color,9*s)
+        stroke(draw,[sh,(hx-39*s,foot-112*s)],color,8*s)
+        stroke(draw,[sh,(hx+24*s,foot-119*s),(hx+5*s,foot-168*s)],color,8*s)
     elif action in ("reach","knock"):
-        stroke(draw,[hip,(x-22*s,foot-34*s),(x-26*s,foot)],color,9*s)
-        stroke(draw,[hip,(x+25*s,foot-35*s),(x+30*s,foot)],color,9*s)
-        reach=(x+70*s,foot-166*s+math.sin(t*2)*7*s)
-        stroke(draw,[sh,(x+45*s,foot-130*s),reach],color,8*s)
-        stroke(draw,[sh,(x-45*s,foot-112*s)],color,8*s)
+        stroke(draw,[hip,(hx-20*s,foot-35*s),(hx-24*s,foot)],color,9*s)
+        stroke(draw,[hip,(hx+21*s,foot-35*s),(hx+25*s,foot)],color,9*s)
+        reach=(hx+69*s,foot-164*s+math.sin(t*3)*7*s)
+        stroke(draw,[sh,(hx+43*s,foot-130*s),reach],color,8*s)
+        stroke(draw,[sh,(hx-43*s,foot-112*s)],color,8*s)
     elif action=="listen":
-        stroke(draw,[hip,(x-22*s,foot-35*s),(x-28*s,foot)],color,9*s)
-        stroke(draw,[hip,(x+22*s,foot-35*s),(x+28*s,foot)],color,9*s)
-        stroke(draw,[sh,(x-48*s,foot-114*s),(x-42*s,foot-88*s)],color,8*s)
-        stroke(draw,[sh,(x+28*s,foot-123*s),(x+7*s,foot-170*s)],color,8*s)
+        stroke(draw,[hip,(hx-20*s,foot-35*s),(hx-24*s,foot)],color,9*s)
+        stroke(draw,[hip,(hx+20*s,foot-35*s),(hx+24*s,foot)],color,9*s)
+        stroke(draw,[sh,(hx-45*s,foot-114*s),(hx-40*s,foot-88*s)],color,8*s)
+        stroke(draw,[sh,(hx+27*s,foot-122*s),(hx+8*s,foot-169*s)],color,8*s)
     else:
-        stroke(draw,[hip,(x-22*s,foot-35*s),(x-28*s,foot)],color,9*s)
-        stroke(draw,[hip,(x+22*s,foot-35*s),(x+28*s,foot)],color,9*s)
-        stroke(draw,[sh,(x-48*s,foot-110*s)],color,8*s)
-        stroke(draw,[sh,(x+48*s,foot-110*s)],color,8*s)
+        stroke(draw,[hip,(hx-20*s,foot-35*s),(hx-24*s,foot)],color,9*s)
+        stroke(draw,[hip,(hx+20*s,foot-35*s),(hx+24*s,foot)],color,9*s)
+        stroke(draw,[sh,(hx-43*s,foot-111*s)],color,8*s)
+        stroke(draw,[sh,(hx+43*s,foot-111*s)],color,8*s)
+    # subtle elbow and knee joints make poses read as articulated animation
+    for px,py in [(hx,foot-143*s+bob),(hx,foot-75*s+bob)]:
+        draw.ellipse((px-4*s,py-4*s,px+4*s,py+4*s),fill=color)
 
 def creature(draw,x,foot,t,scale=1.0):
-    s=scale; sway=math.sin(t*1.3)*8*s; head=(x+sway,foot-210*s)
-    draw.ellipse((head[0]-26*s,head[1]-32*s,head[0]+27*s,head[1]+28*s),fill=(2,7,10))
-    sh=(x+sway,foot-172*s); hip=(x-sway*.4,foot-82*s)
-    ink=(2,8,11)
-    stroke(draw,[sh,hip],ink,16*s)
-    stroke(draw,[sh,(x-48*s+sway,foot-135*s),(x-78*s,foot-90*s)],ink,12*s)
-    stroke(draw,[sh,(x+54*s+sway,foot-140*s),(x+86*s,foot-185*s)],ink,12*s)
-    stroke(draw,[hip,(x-40*s,foot-32*s),(x-61*s,foot)],ink,13*s)
-    stroke(draw,[hip,(x+44*s,foot-33*s),(x+68*s,foot)],ink,13*s)
-    ey=head[1]-2*s
-    draw.ellipse((head[0]-15*s,ey-4*s,head[0]-5*s,ey+5*s),fill=(117,255,186))
-    draw.ellipse((head[0]+6*s,ey-4*s,head[0]+16*s,ey+5*s),fill=(117,255,186))
+    # The double is deliberately taller, narrower and asymmetrical than Eli.
+    s=scale; sway=math.sin(t*1.05)*11*s; lean=math.sin(t*.7)*5*s
+    head=(x+sway,foot-232*s); ink=(1,5,9,255)
+    draw.ellipse((head[0]-23*s,head[1]-39*s,head[0]+24*s,head[1]+30*s),fill=ink)
+    # uneven shoulders and a narrow, elongated torso
+    sh=(x+sway,foot-188*s); hip=(x-lean,foot-78*s)
+    stroke(draw,[sh,(x-8*s,foot-137*s),hip],ink,17*s)
+    stroke(draw,[sh,(x-47*s+sway,foot-151*s),(x-91*s,foot-112*s),(x-104*s,foot-73*s)],ink,12*s)
+    stroke(draw,[sh,(x+42*s+sway,foot-151*s),(x+77*s,foot-184*s),(x+91*s,foot-205*s)],ink,12*s)
+    stroke(draw,[hip,(x-35*s,foot-35*s),(x-72*s,foot)],ink,14*s)
+    stroke(draw,[hip,(x+28*s,foot-39*s),(x+59*s,foot)],ink,14*s)
+    # unmistakable pale-green eyes, tiny nose slit and a changing black mouth
+    ey=head[1]-5*s; glow=(117,255,186,255)
+    for ex in (head[0]-10*s,head[0]+9*s):
+        draw.ellipse((ex-5*s,ey-5*s,ex+5*s,ey+5*s),fill=glow)
+        draw.ellipse((ex-2*s,ey-3*s,ex+2*s,ey+3*s),fill=(225,255,239,255))
+    draw.line((head[0],head[1]+3*s,head[0]-2*s,head[1]+13*s),fill=(29,76,64,255),width=max(1,int(2*s)))
+    mouth_y=head[1]+18*s+math.sin(t*1.6)*1.5*s
+    draw.arc((head[0]-7*s,mouth_y-2*s,head[0]+8*s,mouth_y+9*s),5,175,fill=(71,111,91,255),width=max(1,int(2*s)))
 
 def roundbox(draw,box,radius,fill,outline=None,width=1):
     draw.rounded_rectangle(tuple(int(v) for v in box),radius=int(radius),fill=fill,outline=outline,width=width)
@@ -168,22 +195,37 @@ def hallway(draw,t):
 
 def caption(draw,text,accent,local,red=False,y=790):
     if not text: return
-    pop=.78+.22*ease_out(local/.38); f=font(max(20,int(34*pop)),True,True)
-    words=text.upper().split(); accents=set((accent or "").upper().split()); gap=9
-    parts=[]; row=[]; roww=0
-    for word in words:
-        w=draw.textbbox((0,0),word,font=f,stroke_width=2)[2]
-        if row and roww+w+gap>WIDTH-54:
-            parts.append(row); row=[]; roww=0
-        row.append((word,w)); roww+=w+gap
-    if row: parts.append(row)
-    base=y-(len(parts)-1)*23
-    for ridx,items in enumerate(parts):
-        x=(WIDTH-sum(w for _,w in items)-gap*(len(items)-1))//2
+    words=text.upper().split()
+    # A compact, translucent subtitle plate keeps text clear without covering faces.
+    max_width=WIDTH-64; gap=10
+    f=font(32,True,True)
+    measured=[draw.textbbox((0,0),w,font=f,stroke_width=1)[2] for w in words]
+    rows=[]; row=[]; rw=0
+    for word,w in zip(words,measured):
+        if row and rw+w+gap>max_width:
+            rows.append(row); row=[]; rw=0
+        row.append((word,w)); rw+=w+gap
+    if row: rows.append(row)
+    # Highlight sweeps through the sentence as the shot progresses.
+    active=min(len(words)-1,max(0,int((local/.95)%max(1,len(words)))))
+    flat_index=0; line_h=43; plate_h=len(rows)*line_h+24
+    top=int(y-plate_h/2)
+    panel=Image.new("RGBA",(WIDTH,HEIGHT),(0,0,0,0)); pd=ImageDraw.Draw(panel)
+    roundbox(pd,(22,top,WIDTH-22,top+plate_h),16,(3,8,19,190),(62,93,119,155),2)
+    draw._image.alpha_composite(panel) if hasattr(draw,"_image") else None
+    # draw plate directly on the existing RGBA draw surface
+    draw.rounded_rectangle((22,top,WIDTH-22,top+plate_h),radius=16,fill=(3,8,19,190),outline=(62,93,119,155),width=2)
+    for ridx,items in enumerate(rows):
+        linew=sum(w for _,w in items)+gap*(len(items)-1)
+        x=(WIDTH-linew)//2
         for word,w in items:
-            col=RED if red else (YELLOW if word in accents else WHITE)
-            draw.text((x,base+ridx*46),word,font=f,fill=col,stroke_width=3,stroke_fill=(0,0,0,235))
-            x+=w+gap
+            is_active=(flat_index==active)
+            col=RED if red else (CYAN if is_active else (YELLOW if word in set((accent or "").upper().split()) else WHITE))
+            yy=top+12+ridx*line_h
+            if is_active:
+                draw.rounded_rectangle((x-5,yy-2,x+w+5,yy+37),radius=7,fill=(15,62,79,220))
+            draw.text((x,yy),word,font=f,fill=col,stroke_width=2,stroke_fill=(0,0,0,255))
+            x+=w+gap; flat_index+=1
 
 def grain(im,sec):
     arr=np.asarray(im).astype(np.int16)
