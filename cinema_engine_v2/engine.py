@@ -320,16 +320,16 @@ def frame(project,sec):
     elif kind=="phone_chat":
         phone(im,sec,"chat"); d=ImageDraw.Draw(im,"RGBA")
     elif kind=="hallway":
-        hallway(d,sec); human(d,175+int(ease_out(progress)*70),830,sec,sc.get("action","walk"),.88)
-        if progress>.42: creature(d,450,830,sec,.83)
+        hallway(d,sec); human(d,165+int(ease_out(progress)*70),830,sec,sc.get("action","walk"),.98)
+        if progress>.42: creature(d,445,830,sec,.93)
     elif kind=="creature":
-        hallway(d,sec); creature(d,365,820,sec,1.12); human(d,125,850,sec,"listen",.8)
+        hallway(d,sec); creature(d,365,820,sec,1.20); human(d,125,850,sec,"listen",.90)
     elif kind in ("door","knock"):
         hallway(d,sec); door(d,sec,True,kind=="knock")
-        if kind=="door": human(d,108,875,sec,sc.get("action","listen"),.73)
+        if kind=="door": human(d,108,875,sec,sc.get("action","listen"),.88)
         if kind=="knock": caption(d,"KNOCK.","KNOCK",local,True,520)
     elif kind=="hero":
-        hallway(d,sec); human(d,270,880,sec,sc.get("action","shush"),1.25); creature(d,478,870,sec,.92)
+        hallway(d,sec); human(d,260,880,sec,sc.get("action","shush"),1.36); creature(d,455,870,sec,1.0)
     elif kind=="choice":
         phone(im,sec,"chat"); d=ImageDraw.Draw(im,"RGBA")
         roundbox(d,(58,825,275,882),24,(0,116,225,255))
