@@ -6,26 +6,26 @@ import { ReelFrame, type ReelProps } from "../../components";
 import words from "../../../public/reels/cooper/captions.words.json";
 
 const { fontFamily } = loadFont();
-const PART = 1;
+const PART = 2;
 // [spoken line, shot]
 const LINES: [string, string][] = [
-  ["At 3:07 in the morning, Eli's phone rang.", "bed"],
-  ["The number on the screen was his own.", "call"],
-  ["He should not have answered. He did.", "bed"],
-  ["A voice whispered, do not open your front door.", "voice"],
-  ["It was his voice. Older. Tired. Terrified.", "voice"],
-  ["Then someone knocked. Three slow knocks.", "knock"],
-  ["Eli looked through the peephole. The hallway was empty.", "peep"],
-  ["But under the door, a wet photograph slid inside.", "slide"],
-  ["It showed him, asleep in his bed, taken tonight.", "photo"],
-  ["The phone spoke again. It is already inside. Run.", "chat"],
-  ["He ran down the stairs and into the empty street.", "run"],
-  ["Every window in the city was dark, except one.", "street"],
-  ["His own window. And someone was standing in it.", "window"],
-  ["It raised its hand, and waved.", "wave"],
-  ["His phone buzzed. One new message. Sent tomorrow.", "notif"],
-  ["It said, you always run to the woods. That is where we find you.", "chat2"],
-  ["Behind him, a branch snapped.", "forest"],
+  ["It was 3:07 again, and Eli was still in the woods.", "forest"],
+  ["This time the call came from his mother.", "call"],
+  ["She had been dead for six years.", "bed"],
+  ["Eli, she said softly, stop running.", "voice"],
+  ["The one who called you last night was not you.", "voice"],
+  ["Then something knocked on a tree. Three slow knocks.", "knock"],
+  ["Eli found a little cabin with one small peephole.", "peep"],
+  ["Someone inside pushed a photograph under the door.", "slide"],
+  ["It showed Eli, standing outside this door, one minute from now.", "photo"],
+  ["His phone lit up with three new messages.", "chat"],
+  ["So he ran, faster than he had ever run.", "run"],
+  ["Somehow the trees ended at his own street.", "street"],
+  ["Up in his window, the thing was waiting.", "window"],
+  ["But now, it was wearing his face.", "wave"],
+  ["Another message arrived. This one was from his mother.", "notif"],
+  ["Never go home. The real you is still asleep inside.", "chat2"],
+  ["Then he heard footsteps behind him, and they sounded exactly like his.", "forest"],
   ["And his phone began to ring. It was 3:07 again.", "again"],
 ];
 
@@ -93,18 +93,18 @@ const Shot = ({ id, t }: any) => {
   const shake = (a: number) => Math.sin(t * 2.3) * a;
   switch (id) {
     case "bed": return <Room><rect x="80" y="1270" width="860" height="230" rx="40" fill="#26304f" /><rect x="110" y="1190" width="230" height="110" rx="50" fill="#d8dcea" /><Guy x={420} y={1190} s={1.15} pose="sit" f={t} /><circle cx="600" cy="1100" r="260" fill="#9fd0ff" opacity="0.13" /><T x={950} y={1210} s={64} c="#ff453a">3:07</T></Room>;
-    case "call": return <Call t={t} big="+1 (555) 0137" sub="MY NUMBER" />;
-    case "voice": return <Call t={t} big="“Don’t open”" sub="“your front door.”" />;
+    case "call": return <Call t={t} big="MOM" sub="calling…" />;
+    case "voice": return <Call t={t} big="“Stop”" sub="“running.”" />;
     case "knock": return <g transform={`translate(${t % 30 < 6 ? shake(14) : 0} 0)`}><Door />{[0, 1, 2].map((k) => t > k * 22 && <T key={k} x={180 + k * 360} y={520 - (k % 2) * 120} s={74} c="#ff5a4f" transform={`rotate(${k * 10 - 10} ${180 + k * 360} 500)`}>KNOCK</T>)}</g>;
     case "peep": return <><rect width="1080" height="1920" fill="#000" /><clipPath id="hole"><circle cx="540" cy="900" r="440" /></clipPath><g clipPath="url(#hole)"><rect width="1080" height="1920" fill="#4d4526" /><path d="M100 1350 L430 620 H650 L980 1350Z" fill="#6b6136" /><rect x="450" y="640" width="180" height="420" fill="#2c2412" /><T y={720} s={40} c="#cdbd80">4C</T></g><circle cx="540" cy="900" r="440" fill="none" stroke="#111" strokeWidth="50" /></>;
     case "slide": return <><Door legs /><g transform={`translate(540 ${1370 + Math.min(t * 5, 330)}) rotate(-9)`}><rect x="-140" y="-80" width="280" height="190" fill="#eee" /><rect x="-122" y="-64" width="244" height="135" fill="#2b2b22" /></g></>;
     case "photo": return <><rect width="1080" height="1920" fill="#000" /><g transform={`translate(540 900) rotate(-4) scale(${1 + t * 0.002})`}><rect x="-430" y="-520" width="860" height="1080" fill="#e8e6df" /><rect x="-390" y="-480" width="780" height="860" fill="#3b3a2c" /><rect x="-330" y="120" width="660" height="180" rx="50" fill="#1f2030" /><circle cx="-200" cy="90" r="90" fill="#cfcfc4" /><path d="M-240 90 h30 M-185 90 h30" stroke="#222" strokeWidth="10" /><Creep x={180} y={-150} s={0.9} /><T x={0} y={470} s={60} c="#b3261e">TONIGHT</T></g></>;
-    case "chat": return <Chat t={t} msgs={["It is already inside.", "Don’t turn around.", "RUN."]} />;
+    case "chat": return <Chat t={t} msgs={["Don’t look.", "Don’t knock.", "RUN."]} />;
     case "run": return <><Street shift={t * 16} /><Guy x={500} y={1190} pose="run" f={t} />{[0, 1, 2, 3].map((k) => <path key={k} d={`M${60 + (k % 2) * 90} ${1040 + k * 110} h170`} stroke="#fff" strokeWidth="9" opacity="0.3" />)}</>;
     case "street": return <><Street shift={t * 2} lit /><Guy x={240 + t * 2} y={1190} pose="run" f={t / 3} /></>;
     case "window": case "wave": return <g transform={`translate(540 800) scale(${1 + t * 0.004}) translate(-540 -800)`}><Street shift={0} /><rect x="240" y="400" width="600" height="760" fill="#ffd36b" opacity={t % 41 < 3 ? 0.3 : 1} /><Creep x={500} y={880} s={1.7} />{id === "wave" && <path d={`M620 800 L730 720 L${750 + Math.sin(t / 4) * 70} 560`} stroke="#050505" strokeWidth="55" strokeLinecap="round" fill="none" />}<path d="M540 400 V1160 M240 760 H840" stroke="#1a1208" strokeWidth="22" /></g>;
-    case "notif": return <Phone t={t}><T y={500} s={40}>Friday, December 25</T><T y={690} s={190}>3:07</T><g transform={`translate(0 ${Math.max(0, 14 - t) * -25})`}><rect x="230" y="800" width="620" height="210" rx="40" fill="#2a3538" /><rect x="260" y="840" width="90" height="90" rx="22" fill="#30d158" /><T x={380} y={870} s={38} a="start">Unknown (You)</T><T x={380} y={930} s={34} a="start" w={600}>Sent: TOMORROW</T></g></Phone>;
-    case "chat2": return <Chat t={t} msgs={["You always run", "to the woods.", "That is where", "we find you."]} />;
+    case "notif": return <Phone t={t}><T y={500} s={40}>Friday, December 25</T><T y={690} s={190}>3:07</T><g transform={`translate(0 ${Math.max(0, 14 - t) * -25})`}><rect x="230" y="800" width="620" height="210" rx="40" fill="#2a3538" /><rect x="260" y="840" width="90" height="90" rx="22" fill="#30d158" /><T x={380} y={870} s={38} a="start">Mom</T><T x={380} y={930} s={34} a="start" w={600}>Sent: 6 YEARS AGO</T></g></Phone>;
+    case "chat2": return <Chat t={t} msgs={["Never go home.", "The real you", "is still asleep", "inside."]} />;
     case "forest": return <><Trees shift={t * 0.6} /><g opacity={Math.min(1, t / 45)}><Creep x={830} y={1250} s={1.1} /></g><Guy x={320} y={1210} pose="fear" f={t} /></>;
     default: return <g transform={`translate(${shake(5)} 0)`}><Call t={t} big="3:07 AM" sub="AGAIN" /></g>;
   }
