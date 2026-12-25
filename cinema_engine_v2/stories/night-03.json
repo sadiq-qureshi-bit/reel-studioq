@@ -47,16 +47,16 @@
       "start": 0,
       "end": 7,
       "kind": "phone_lock",
-      "caption": "YOUR NEIGHBOUR ACROSS",
-      "accent": "NEIGHBOUR",
+      "caption": "A MESSAGE AT 3:12 AM",
+      "accent": "3:12",
       "caption_y": 790
     },
     {
       "start": 7,
       "end": 15,
       "kind": "phone_lock",
-      "caption": "SOMEONE'S BEEN STANDING",
-      "accent": "STANDING",
+      "caption": "DON'T OPEN YOUR DOOR",
+      "accent": "OPEN DOOR",
       "caption_y": 790
     },
     {
@@ -64,8 +64,8 @@
       "end": 24,
       "kind": "hallway",
       "action": "walk",
-      "caption": "OUTSIDE YOUR DOOR.",
-      "accent": "DOOR",
+      "caption": "THE HALLWAY WAS EMPTY",
+      "accent": "EMPTY",
       "flicker": true,
       "caption_y": 790
     },
@@ -73,8 +73,8 @@
       "start": 24,
       "end": 34,
       "kind": "phone_chat",
-      "caption": "THERE'S NO ONE HERE.",
-      "accent": "NO ONE",
+      "caption": "HE SAID NOBODY WAS THERE",
+      "accent": "NOBODY",
       "caption_y": 810
     },
     {
@@ -82,8 +82,8 @@
       "end": 44,
       "kind": "creature",
       "action": "listen",
-      "caption": "HE'S NOT STANDING ANYMORE.",
-      "accent": "ANYMORE",
+      "caption": "HE'S CROUCHING NOW",
+      "accent": "CROUCHING",
       "flicker": true,
       "caption_y": 795
     },
@@ -92,7 +92,7 @@
       "end": 54,
       "kind": "door",
       "action": "listen",
-      "caption": "RIGHT BELOW YOUR PEEPHOLE.",
+      "caption": "RIGHT UNDER THE PEEPHOLE",
       "accent": "PEEPHOLE",
       "flicker": true,
       "caption_y": 790
@@ -102,8 +102,8 @@
       "end": 64,
       "kind": "knock",
       "action": "knock",
-      "caption": "DON'T MAKE A SOUND.",
-      "accent": "SOUND",
+      "caption": "THREE SLOW KNOCKS",
+      "accent": "THREE KNOCKS",
       "flicker": true,
       "caption_y": 790
     },
@@ -112,24 +112,24 @@
       "end": 75,
       "kind": "hero",
       "action": "shush",
-      "caption": "DON'T ANSWER.",
-      "accent": "ANSWER",
+      "caption": "IT LOOKED EXACTLY LIKE ELI",
+      "accent": "EXACTLY ELI",
       "caption_y": 790
     },
     {
       "start": 75,
       "end": 85,
       "kind": "choice",
-      "caption": "WHICH DOOR IS IT?",
-      "accent": "DOOR",
+      "caption": "THAT VOICE WAS HIS",
+      "accent": "HIS",
       "caption_y": 785
     },
     {
       "start": 85,
       "end": 94,
       "kind": "end",
-      "caption": "",
-      "accent": ""
+      "caption": "THE LOCK TURNED BY ITSELF",
+      "accent": "BY ITSELF"
     }
   ]
 }
