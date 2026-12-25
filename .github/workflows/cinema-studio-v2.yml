@@ -1,0 +1,52 @@
+name: Cinema Studio v2 — Reference Match
+
+on:
+  workflow_dispatch:
+    inputs:
+      story_file:
+        description: "Story configuration JSON"
+        required: true
+        default: "cinema_engine_v2/stories/night-03.json"
+  push:
+    paths:
+      - "cinema_engine_v2/**"
+      - ".github/workflows/cinema-studio-v2.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout independent animation engine
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: cinema_engine_v2/requirements.txt
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Install engine dependencies
+        run: python -m pip install -r cinema_engine_v2/requirements.txt
+      - name: Validate configuration and Python syntax
+        run: |
+          python -m json.tool "${{ inputs.story_file || 'cinema_engine_v2/stories/night-03.json' }}" > /dev/null
+          python -m py_compile cinema_engine_v2/engine.py
+      - name: Render vertical animation
+        run: |
+          python cinema_engine_v2/engine.py \
+            --project "${{ inputs.story_file || 'cinema_engine_v2/stories/night-03.json' }}" \
+            --output "dist/Night_3_The_Other_Side.mp4"
+      - name: Upload finished MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: cinema-engine-v2-night-3
+          path: dist/Night_3_The_Other_Side.mp4
+          if-no-files-found: error
+          retention-days: 14
