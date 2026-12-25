@@ -22,16 +22,20 @@
     "creature_black": "#02070A"
   },
   "visual_rules": [
-    "Minimalist 2D stick-person rig with large round white head and clean thick white limbs.",
-    "The shadow double is a separate lanky black silhouette with asymmetrical limbs and pale green eyes.",
+    "Keep Eli visually consistent in every shot: ivory round head, readable minimal face, dark teal hoodie torso, bright articulated limbs and visible elbow/knee joints.",
+    "Keep the shadow double unmistakably different: taller, narrower, asymmetrical black silhouette, elongated head and limbs, pale green luminous eyes.",
+    "Use distinct silhouettes, clear poses and readable screen direction; characters must never blend into the background.",
     "Use deep navy and muted violet room lighting, hard-edged door geometry and visible perspective floor lines.",
     "Cut between oversized phone interface close-ups and cinematic wide hallway compositions.",
-    "Use bold uppercase captions with one or two words highlighted in cyan or warm yellow.",
-    "Keep phone UI, status time, chat bubbles, caption-safe area and final cliffhanger card readable on a phone."
+    "Captions sit inside a translucent dark subtitle plate in the lower safe zone, use bold condensed uppercase type, and sweep a cyan active-word highlight through the phrase while retaining yellow emphasis words.",
+    "Keep captions short, correctly timed to narration, high contrast and clear of character faces, phone messages and platform UI."
   ],
   "motion_rules": [
-    "All character limbs are jointed and continuously animated; no static character cut-outs.",
-    "Use eased entrance motion, walk cycles and flickering practical light.",
-    "Preserve continuity of the hero, door, phone UI and shadow creature across shots."
+    "Animate head, torso, upper arms, forearms, thighs and lower legs as connected joints with visible pose changes.",
+    "Use distinct walk, listen, reach, knock and shush poses; add subtle head turns, breathing and anticipation pauses.",
+    "The shadow double moves with a delayed, unsettling sway and slightly irregular limb timing.",
+    "Use eased entrances, controlled camera reframing, flickering practical light and brief reaction holds.",
+    "Preserve the exact character design, clothing, proportions, phone UI and spatial continuity across every shot.",
+    "Animate captions with a restrained word-by-word highlight sweep; do not flash every word or let text jump between positions."
   ]
 }
