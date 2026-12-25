@@ -1,0 +1,37 @@
+{
+  "name": "reference-dark-2d-cinema",
+  "canvas": {
+    "aspect_ratio": "9:16",
+    "render_size": [
+      576,
+      1024
+    ],
+    "delivery_size": [
+      1080,
+      1920
+    ],
+    "fps": 24
+  },
+  "palette": {
+    "night_navy": "#070918",
+    "violet_shadow": "#17122d",
+    "cyan": "#2AD5EE",
+    "warning_yellow": "#FFDC41",
+    "alert_red": "#FF3F4A",
+    "hero_white": "#F4F6F9",
+    "creature_black": "#02070A"
+  },
+  "visual_rules": [
+    "Minimalist 2D stick-person rig with large round white head and clean thick white limbs.",
+    "The shadow double is a separate lanky black silhouette with asymmetrical limbs and pale green eyes.",
+    "Use deep navy and muted violet room lighting, hard-edged door geometry and visible perspective floor lines.",
+    "Cut between oversized phone interface close-ups and cinematic wide hallway compositions.",
+    "Use bold uppercase captions with one or two words highlighted in cyan or warm yellow.",
+    "Keep phone UI, status time, chat bubbles, caption-safe area and final cliffhanger card readable on a phone."
+  ],
+  "motion_rules": [
+    "All character limbs are jointed and continuously animated; no static character cut-outs.",
+    "Use eased entrance motion, walk cycles and flickering practical light.",
+    "Preserve continuity of the hero, door, phone UI and shadow creature across shots."
+  ]
+}
