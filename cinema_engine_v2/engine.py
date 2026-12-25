@@ -60,80 +60,152 @@ def stroke(draw,pts,color,width):
     for x,y in (pts[0],pts[-1]): draw.ellipse((x-r,y-r,x+r,y+r),fill=color)
 
 def human(draw,x,foot,t,action="walk",scale=1.0,color=WHITE):
-    # Eli: consistent round-headed protagonist, readable face and dark teal hoodie.
+    # Eli is a designed 2D character, not a plain stick figure:
+    # signature teal hoodie, charcoal trousers, trainers, expressive face and jointed poses.
     s=scale; moving=action in ("walk","run")
-    stride=(38 if action=="run" else 25)*s
-    phase=math.sin(t*6.4); bob=(math.sin(t*6.4+.4)*4*s if moving else math.sin(t*2.1)*1.7*s)
-    hx=x+math.sin(t*1.2)*2*s; hy=foot-187*s+bob; r=21*s
-    ink=(8,13,25,255); hoodie=(20,53,67,255); seam=(83,139,153,255)
-    # hoodie torso with shoulder shape and hem
-    draw.rounded_rectangle((hx-22*s,foot-151*s+bob,hx+22*s,foot-72*s+bob),
-        radius=int(12*s),fill=hoodie,outline=color,width=max(2,int(3*s)))
-    draw.arc((hx-14*s,foot-160*s+bob,hx+14*s,foot-128*s+bob),180,360,fill=seam,width=max(2,int(2*s)))
-    draw.line((hx,foot-137*s+bob,hx,foot-83*s+bob),fill=seam,width=max(1,int(2*s)))
-    # neck and clearly defined face
-    draw.rectangle((hx-6*s,hy+15*s,hx+6*s,foot-148*s+bob),fill=(222,226,231,255))
-    draw.ellipse((hx-r,hy-r,hx+r,hy+r),fill=(245,247,250,255),outline=(186,197,208,255),width=max(1,int(2*s)))
-    eye_y=hy-2*s
-    draw.ellipse((hx-9*s,eye_y-2*s,hx-5*s,eye_y+3*s),fill=ink)
-    draw.ellipse((hx+5*s,eye_y-2*s,hx+9*s,eye_y+3*s),fill=ink)
-    draw.arc((hx-8*s,hy+3*s,hx+8*s,hy+13*s),10,170,fill=(65,75,88,255),width=max(1,int(2*s)))
-    draw.arc((hx-12*s,hy-12*s,hx-2*s,hy-5*s),190,330,fill=(65,75,88,255),width=max(1,int(2*s)))
-    draw.arc((hx+2*s,hy-12*s,hx+12*s,hy-5*s),210,350,fill=(65,75,88,255),width=max(1,int(2*s)))
-    sh=(hx,foot-143*s+bob); hip=(hx,foot-75*s+bob)
-    # articulated limbs with joint dots and consistent rounded strokes
+    phase=math.sin(t*6.2); bob=(math.sin(t*6.2+.4)*3.6*s if moving else math.sin(t*2.0)*1.4*s)
+    hx=x+math.sin(t*.9)*1.6*s; hy=foot-190*s+bob; r=26*s
+    ink=(8,14,24,255); outline=(8,17,27,255); skin=(239,241,244,255)
+    hoodie=(20,55,70,255); hoodie_hi=(36,86,101,255); seam=(113,157,166,255)
+    pants=(29,37,54,255); shoe=(12,20,31,255); sole=(174,190,199,255)
+
+    # Legs: dark tapered trousers with separate knee and ankle joints.
+    hip_l=(hx-10*s,foot-77*s+bob); hip_r=(hx+10*s,foot-77*s+bob)
     if moving:
-        legs=[(hx-stride*phase,foot-37*s),(hx-stride*1.35*phase,foot)]
-        legs2=[(hx+stride*phase,foot-35*s),(hx+stride*1.35*phase,foot)]
-        stroke(draw,[hip,legs[0],legs[1]],color,9*s); stroke(draw,[hip,legs2[0],legs2[1]],color,9*s)
-        a=(hx-28*s,foot-116*s+phase*9*s); b=(hx+29*s,foot-112*s-phase*9*s)
-        stroke(draw,[sh,a,(a[0]-12*s,a[1]+24*s)],color,8*s)
-        stroke(draw,[sh,b,(b[0]+12*s,b[1]+24*s)],color,8*s)
-    elif action=="shush":
-        stroke(draw,[hip,(hx-20*s,foot-35*s),(hx-23*s,foot)],color,9*s)
-        stroke(draw,[hip,(hx+21*s,foot-35*s),(hx+25*s,foot)],color,9*s)
-        stroke(draw,[sh,(hx-39*s,foot-112*s)],color,8*s)
-        stroke(draw,[sh,(hx+24*s,foot-119*s),(hx+5*s,foot-168*s)],color,8*s)
-    elif action in ("reach","knock"):
-        stroke(draw,[hip,(hx-20*s,foot-35*s),(hx-24*s,foot)],color,9*s)
-        stroke(draw,[hip,(hx+21*s,foot-35*s),(hx+25*s,foot)],color,9*s)
-        reach=(hx+69*s,foot-164*s+math.sin(t*3)*7*s)
-        stroke(draw,[sh,(hx+43*s,foot-130*s),reach],color,8*s)
-        stroke(draw,[sh,(hx-43*s,foot-112*s)],color,8*s)
-    elif action=="listen":
-        stroke(draw,[hip,(hx-20*s,foot-35*s),(hx-24*s,foot)],color,9*s)
-        stroke(draw,[hip,(hx+20*s,foot-35*s),(hx+24*s,foot)],color,9*s)
-        stroke(draw,[sh,(hx-45*s,foot-114*s),(hx-40*s,foot-88*s)],color,8*s)
-        stroke(draw,[sh,(hx+27*s,foot-122*s),(hx+8*s,foot-169*s)],color,8*s)
+        l1=(hx-20*s-24*s*phase,foot-38*s); l2=(hx-25*s-39*s*phase,foot-4*s)
+        r1=(hx+20*s+24*s*phase,foot-38*s); r2=(hx+25*s+39*s*phase,foot-4*s)
     else:
-        stroke(draw,[hip,(hx-20*s,foot-35*s),(hx-24*s,foot)],color,9*s)
-        stroke(draw,[hip,(hx+20*s,foot-35*s),(hx+24*s,foot)],color,9*s)
-        stroke(draw,[sh,(hx-43*s,foot-111*s)],color,8*s)
-        stroke(draw,[sh,(hx+43*s,foot-111*s)],color,8*s)
-    # subtle elbow and knee joints make poses read as articulated animation
-    for px,py in [(hx,foot-143*s+bob),(hx,foot-75*s+bob)]:
-        draw.ellipse((px-4*s,py-4*s,px+4*s,py+4*s),fill=color)
+        l1=(hx-20*s,foot-38*s); l2=(hx-24*s,foot-4*s)
+        r1=(hx+20*s,foot-38*s); r2=(hx+24*s,foot-4*s)
+    stroke(draw,[hip_l,l1,l2],outline,21*s); stroke(draw,[hip_r,r1,r2],outline,21*s)
+    stroke(draw,[hip_l,l1,l2],pants,16*s); stroke(draw,[hip_r,r1,r2],pants,16*s)
+    for px,py in (l1,r1):
+        draw.ellipse((px-4*s,py-4*s,px+4*s,py+4*s),fill=(65,79,96,255))
+    # Trainer shoes with visible soles and toe caps.
+    for fx,fy,side in ((l2[0],l2[1],-1),(r2[0],r2[1],1)):
+        bx=fx-13*s if side<0 else fx-5*s
+        draw.rounded_rectangle((bx,fy-9*s,bx+27*s,fy+5*s),radius=max(2,int(5*s)),
+            fill=shoe,outline=(94,112,128,255),width=max(1,int(2*s)))
+        draw.line((bx+3*s,fy+2*s,bx+23*s,fy+2*s),fill=sole,width=max(1,int(2*s)))
+        draw.ellipse((bx+16*s,fy-6*s,bx+21*s,fy-2*s),fill=(135,158,170,255))
+
+    # Arms behind the torso. Each pose has an elbow and wrist, not a single rigid line.
+    sh_l=(hx-19*s,foot-143*s+bob); sh_r=(hx+19*s,foot-143*s+bob)
+    if moving:
+        swing=phase*17*s
+        el_l=(hx-42*s,foot-116*s+swing); hand_l=(hx-47*s,foot-87*s+swing)
+        el_r=(hx+42*s,foot-116*s-swing); hand_r=(hx+49*s,foot-88*s-swing)
+    elif action=="shush":
+        el_l=(hx-44*s,foot-119*s); hand_l=(hx-49*s,foot-92*s)
+        el_r=(hx+29*s,foot-133*s); hand_r=(hx+6*s,foot-171*s)
+    elif action in ("reach","knock"):
+        el_l=(hx-43*s,foot-119*s); hand_l=(hx-49*s,foot-94*s)
+        el_r=(hx+48*s,foot-131*s); hand_r=(hx+78*s,foot-169*s+math.sin(t*3)*5*s)
+    elif action=="listen":
+        el_l=(hx-43*s,foot-116*s); hand_l=(hx-48*s,foot-91*s)
+        el_r=(hx+41*s,foot-130*s); hand_r=(hx+45*s,foot-165*s)
+    else:
+        el_l=(hx-42*s,foot-117*s); hand_l=(hx-47*s,foot-91*s)
+        el_r=(hx+42*s,foot-117*s); hand_r=(hx+47*s,foot-91*s)
+    for a,b,c in ((sh_l,el_l,hand_l),(sh_r,el_r,hand_r)):
+        stroke(draw,[a,b,c],outline,20*s)
+        stroke(draw,[a,b,c],hoodie,15*s)
+        draw.ellipse((b[0]-7*s,b[1]-7*s,b[0]+7*s,b[1]+7*s),fill=hoodie_hi)
+        draw.ellipse((c[0]-4*s,c[1]-4*s,c[0]+4*s,c[1]+4*s),fill=seam)
+    # Hands, cuffs and separate fingers make gestures readable at phone size.
+    for px,py in (hand_l,hand_r):
+        draw.ellipse((px-7*s,py-6*s,px+7*s,py+7*s),fill=skin,outline=(170,184,195,255),width=max(1,int(1.5*s)))
+        for k in range(3):
+            xx=px+(k-1)*4*s
+            draw.line((xx,py+2*s,xx+(k-1)*1.4*s,py+8*s),fill=skin,width=max(1,int(2*s)))
+
+    # Hoodie torso with shoulder shaping, seams, drawstrings and a kangaroo pocket.
+    draw.rounded_rectangle((hx-30*s,foot-157*s+bob,hx+30*s,foot-72*s+bob),
+        radius=max(5,int(13*s)),fill=hoodie,outline=outline,width=max(2,int(3*s)))
+    draw.arc((hx-24*s,foot-166*s+bob,hx+24*s,foot-126*s+bob),180,360,fill=hoodie_hi,width=max(3,int(6*s)))
+    draw.line((hx,foot-142*s+bob,hx,foot-84*s+bob),fill=seam,width=max(1,int(2*s)))
+    draw.line((hx-9*s,foot-143*s+bob,hx-11*s,foot-121*s+bob),fill=(204,218,222,255),width=max(1,int(2*s)))
+    draw.line((hx+9*s,foot-143*s+bob,hx+11*s,foot-121*s+bob),fill=(204,218,222,255),width=max(1,int(2*s)))
+    draw.rounded_rectangle((hx-18*s,foot-105*s+bob,hx+18*s,foot-84*s+bob),
+        radius=max(2,int(5*s)),fill=(13,43,57,255),outline=hoodie_hi,width=max(1,int(2*s)))
+    draw.line((hx-28*s,foot-76*s+bob,hx+28*s,foot-76*s+bob),fill=hoodie_hi,width=max(1,int(2*s)))
+
+    # Neck and raised hood frame the unmistakable round head.
+    draw.ellipse((hx-29*s,hy-30*s,hx+29*s,hy+33*s),outline=(42,83,98,255),width=max(2,int(5*s)))
+    draw.rectangle((hx-7*s,hy+19*s,hx+7*s,foot-153*s+bob),fill=skin)
+    draw.ellipse((hx-r,hy-r,hx+r,hy+r),fill=skin,outline=(177,190,202,255),width=max(1,int(2*s)))
+    # Small swept hair fringe adds a recognizable profile while preserving the reference's round-head style.
+    draw.polygon([(hx-24*s,hy-12*s),(hx-22*s,hy-24*s),(hx-12*s,hy-27*s),
+                  (hx-5*s,hy-23*s),(hx+3*s,hy-28*s),(hx+16*s,hy-23*s),
+                  (hx+25*s,hy-10*s),(hx+13*s,hy-15*s),(hx+5*s,hy-11*s),
+                  (hx-4*s,hy-16*s),(hx-14*s,hy-10*s)],fill=(28,32,43,255))
+    # Expression changes with the acting beat; blinks are timed and subtle.
+    blink=(math.sin(t*1.7)>0.985)
+    eye_y=hy-1*s
+    brow_y=hy-9*s
+    draw.line((hx-15*s,brow_y-2*s,hx-5*s,brow_y),fill=ink,width=max(1,int(2*s)))
+    draw.line((hx+5*s,brow_y,hx+15*s,brow_y-2*s),fill=ink,width=max(1,int(2*s)))
+    if blink:
+        draw.line((hx-14*s,eye_y,hx-5*s,eye_y),fill=ink,width=max(1,int(2*s)))
+        draw.line((hx+5*s,eye_y,hx+14*s,eye_y),fill=ink,width=max(1,int(2*s)))
+    else:
+        draw.ellipse((hx-14*s,eye_y-4*s,hx-6*s,eye_y+5*s),fill=ink)
+        draw.ellipse((hx+6*s,eye_y-4*s,hx+14*s,eye_y+5*s),fill=ink)
+        draw.ellipse((hx-12*s,eye_y-3*s,hx-9*s,eye_y),fill=(255,255,255,255))
+        draw.ellipse((hx+8*s,eye_y-3*s,hx+11*s,eye_y),fill=(255,255,255,255))
+    draw.line((hx,hy+2*s,hx-2*s,hy+8*s),fill=(151,165,178,255),width=max(1,int(1.5*s)))
+    if action in ("listen","shush","reach","knock"):
+        draw.ellipse((hx-4*s,hy+11*s,hx+4*s,hy+17*s),fill=(83,61,70,255))
+    else:
+        draw.arc((hx-8*s,hy+7*s,hx+8*s,hy+18*s),5,175,fill=(89,73,83,255),width=max(1,int(2*s)))
 
 def creature(draw,x,foot,t,scale=1.0):
-    # The double is deliberately taller, narrower and asymmetrical than Eli.
-    s=scale; sway=math.sin(t*1.05)*11*s; lean=math.sin(t*.7)*5*s
-    head=(x+sway,foot-232*s); ink=(1,5,9,255)
-    draw.ellipse((head[0]-23*s,head[1]-39*s,head[0]+24*s,head[1]+30*s),fill=ink)
-    # uneven shoulders and a narrow, elongated torso
-    sh=(x+sway,foot-188*s); hip=(x-lean,foot-78*s)
-    stroke(draw,[sh,(x-8*s,foot-137*s),hip],ink,17*s)
-    stroke(draw,[sh,(x-47*s+sway,foot-151*s),(x-91*s,foot-112*s),(x-104*s,foot-73*s)],ink,12*s)
-    stroke(draw,[sh,(x+42*s+sway,foot-151*s),(x+77*s,foot-184*s),(x+91*s,foot-205*s)],ink,12*s)
-    stroke(draw,[hip,(x-35*s,foot-35*s),(x-72*s,foot)],ink,14*s)
-    stroke(draw,[hip,(x+28*s,foot-39*s),(x+59*s,foot)],ink,14*s)
-    # unmistakable pale-green eyes, tiny nose slit and a changing black mouth
-    ey=head[1]-5*s; glow=(117,255,186,255)
-    for ex in (head[0]-10*s,head[0]+9*s):
-        draw.ellipse((ex-5*s,ey-5*s,ex+5*s,ey+5*s),fill=glow)
-        draw.ellipse((ex-2*s,ey-3*s,ex+2*s,ey+3*s),fill=(225,255,239,255))
-    draw.line((head[0],head[1]+3*s,head[0]-2*s,head[1]+13*s),fill=(29,76,64,255),width=max(1,int(2*s)))
-    mouth_y=head[1]+18*s+math.sin(t*1.6)*1.5*s
-    draw.arc((head[0]-7*s,mouth_y-2*s,head[0]+8*s,mouth_y+9*s),5,175,fill=(71,111,91,255),width=max(1,int(2*s)))
+    # The double is a full shadow character: hooded coat, long uneven limbs,
+    # elongated hands, and pale-green eyes; deliberately unlike Eli's silhouette.
+    s=scale; sway=math.sin(t*1.05)*10*s; lean=math.sin(t*.72)*7*s
+    cx=x+sway; top=foot-278*s; head_y=top+43*s
+    ink=(2,7,11,255); edge=(16,40,42,255); shade=(5,14,19,255)
+    # Long coat body and torn lower edge.
+    coat=[(cx-28*s,foot-190*s),(cx-55*s,foot-165*s),(cx-48*s,foot-105*s),
+          (cx-61*s,foot-78*s),(cx-34*s,foot-88*s),(cx-15*s,foot-73*s),
+          (cx+2*s,foot-86*s),(cx+22*s,foot-72*s),(cx+43*s,foot-91*s),
+          (cx+58*s,foot-78*s),(cx+50*s,foot-130*s),(cx+38*s,foot-178*s),
+          (cx+24*s,foot-194*s)]
+    draw.polygon(coat,fill=ink,outline=edge)
+    # Hood and narrow face void.
+    hood=[(cx-28*s,head_y+22*s),(cx-35*s,head_y-17*s),(cx-23*s,head_y-48*s),
+          (cx,head_y-60*s),(cx+24*s,head_y-45*s),(cx+34*s,head_y-10*s),
+          (cx+27*s,head_y+28*s),(cx+13*s,head_y+40*s),(cx-18*s,head_y+35*s)]
+    draw.polygon(hood,fill=(1,4,8,255),outline=edge)
+    draw.ellipse((cx-18*s,head_y-28*s,cx+18*s,head_y+27*s),fill=(0,3,6,255))
+    # Uneven shoulders and elongated sleeves.
+    sh_l=(cx-24*s,foot-183*s); sh_r=(cx+22*s,foot-185*s)
+    elbow_l=(cx-67*s,foot-151*s+math.sin(t*1.3)*9*s)
+    wrist_l=(cx-87*s,foot-95*s)
+    elbow_r=(cx+62*s,foot-158*s); wrist_r=(cx+105*s,foot-211*s+math.sin(t*1.1)*8*s)
+    for a,b,c in ((sh_l,elbow_l,wrist_l),(sh_r,elbow_r,wrist_r)):
+        stroke(draw,[a,b,c],edge,22*s); stroke(draw,[a,b,c],ink,18*s)
+        draw.ellipse((b[0]-7*s,b[1]-7*s,b[0]+7*s,b[1]+7*s),fill=shade)
+    # Long tapered fingers, subtly flexing as the shadow sways.
+    for px,py,up in ((wrist_l[0],wrist_l[1],1),(wrist_r[0],wrist_r[1],-1)):
+        for k in range(4):
+            fx=px+(k-1.5)*5*s; fy=py+up*(9+2*math.sin(t*2+k)) *s
+            stroke(draw,[(px,py),(fx,fy),(fx+(k-1.5)*2*s,fy+up*13*s)],ink,4*s)
+    # Legs emerge below the torn hem and bend independently.
+    leg_sway=math.sin(t*1.4)*8*s
+    for sign in (-1,1):
+        hip=(cx+sign*15*s,foot-86*s)
+        knee=(cx+sign*29*s+leg_sway,foot-41*s)
+        ankle=(cx+sign*43*s+leg_sway*.8,foot)
+        stroke(draw,[hip,knee,ankle],edge,18*s); stroke(draw,[hip,knee,ankle],ink,14*s)
+    # Green eye glow and narrow pupils sit deep inside the hood.
+    ey=head_y+2*s
+    for ex in (cx-9*s,cx+9*s):
+        draw.ellipse((ex-8*s,ey-8*s,ex+8*s,ey+8*s),fill=(25,100,73,90))
+        draw.ellipse((ex-4.5*s,ey-4*s,ex+4.5*s,ey+4*s),fill=(120,255,184,255))
+        draw.ellipse((ex-1.5*s,ey-3*s,ex+1.5*s,ey+3*s),fill=(235,255,242,255))
+    draw.line((cx,head_y+12*s,cx-2*s,head_y+22*s),fill=(26,63,49,255),width=max(1,int(2*s)))
+
 
 def roundbox(draw,box,radius,fill,outline=None,width=1):
     draw.rounded_rectangle(tuple(int(v) for v in box),radius=int(radius),fill=fill,outline=outline,width=width)
