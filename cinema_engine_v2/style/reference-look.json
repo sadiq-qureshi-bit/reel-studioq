@@ -1,42 +1,32 @@
 {
-  "name": "reference-dark-2d-cinema",
-  "canvas": {
-    "aspect_ratio": "9:16",
-    "render_size": [
-      576,
-      1024
-    ],
-    "delivery_size": [
-      1080,
-      1920
-    ],
-    "fps": 24
+  "name": "reference-inspired-illustrated-stick-figure-horror",
+  "reference_analysis": {
+    "source_format": "vertical 576x1024, 30 fps, about 91 seconds",
+    "character": "slim ivory-white stick figure, heavy charcoal outline, round expressive head, circular eyes and simple mouth, bent tubular joints, occasional warm amber rim light and small red accent",
+    "environments": "illustrated apartment interiors, city exterior, overhead street, tiled bathroom, furniture-filled living room, near-black room and green perspective hallway",
+    "typography": "top-left day/time/floor HUD, bold condensed white uppercase captions with lime-green word emphasis, red rule tags and red underline",
+    "editing": "rapid scene changes, occasional overhead composition, push-ins, dark exposure shifts, vignette/flashlight circle and brief glitch-like end card",
+    "sound": "continuous low suspense drone plus distinct phone alert, siren, elevator, running water, furniture scrape, impact, power cut, footsteps, knocks and latch"
   },
   "palette": {
-    "night_navy": "#070918",
-    "violet_shadow": "#17122d",
-    "cyan": "#2AD5EE",
-    "warning_yellow": "#FFDC41",
-    "alert_red": "#FF3F4A",
-    "hero_white": "#F4F6F9",
-    "creature_black": "#02070A"
+    "ink": "#121217",
+    "ivory": "#F6F4EB",
+    "lime": "#C6FF33",
+    "alert_red": "#DE2625",
+    "amber": "#EDA C5B",
+    "night": "#080B14"
   },
-  "visual_rules": [
-    "Eli is a consistent designed 2D protagonist: pale expressive round face, short swept dark fringe, teal hoodie with seam lines and pouch pocket, charcoal trousers and dark trainers.",
-    "Eli's limbs use separate shoulder, elbow, wrist, hip, knee and ankle articulation; hands and shoes remain visible in medium shots.",
-    "The shadow double is a separate hooded figure in a long ragged black coat, with a narrow void-like face, pale-green luminous eyes, elongated arms and uneven legs.",
-    "Keep silhouettes and costume colors consistent across every shot; never replace characters with generic stick figures or random designs.",
-    "Use deep navy and muted violet room lighting, hard-edged door geometry and visible perspective floor lines.",
-    "Cut between oversized phone interface close-ups and cinematic wide hallway compositions.",
-    "Captions sit inside a translucent dark subtitle plate in the lower safe zone, use bold condensed uppercase type, and sweep a cyan active-word highlight through the phrase while retaining yellow emphasis words.",
-    "Keep captions short, correctly timed to narration, high contrast and clear of character faces, phone messages and platform UI."
-  ],
+  "character_design": {
+    "protagonist": "Noah: round pale head, two ring-like expressive eyes, small worried mouth, slim ivory torso and limbs, charcoal outline, dark shoes, small brown backpack and red wrist accent",
+    "impostor": "same basic silhouette and backpack but blacked-out body, no facial features, delayed/still pose"
+  },
   "motion_rules": [
-    "Animate Eli's head, torso, sleeves, forearms, hands, thighs and lower legs as connected parts with visible joints.",
-    "Give Eli readable walk, listen, reach, knock and shush poses, subtle breathing, blinks and small head turns.",
-    "The shadow double sways with delayed timing; its long arms, coat edge and uneven legs move independently.",
-    "Use eased entrances, controlled camera reframing, flickering practical light and brief reaction holds.",
-    "Preserve character identity, wardrobe, proportions, lighting direction and screen position continuity between shots.",
-    "Animate captions with a restrained word-by-word highlight sweep; do not flash every word or let text jump between positions."
+    "Use separate illustrated environments rather than one generic corridor background.",
+    "Animate the character with visible shoulder, elbow, wrist, hip and knee bends; use action-specific poses such as waking, filling, pushing, walking and holding a flashlight.",
+    "Keep the white body, round head, dark ink outline, amber edge light, backpack and red accent consistent in every appearance.",
+    "Use overhead street compositions, city window inserts, room-wide shots and circular flashlight close-ups to match the reference's camera variety.",
+    "Use the same top-left day/time/floor HUD and lower-center bold captions; highlight key words in lime green.",
+    "Rule cards use a compact red label, condensed white headline and red underline.",
+    "Add subtle parallax-like motion, flickering lights, eased movement, dark vignettes and brief impact shakes without cluttering the frame."
   ]
 }

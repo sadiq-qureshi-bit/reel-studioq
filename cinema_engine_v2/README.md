@@ -1,13 +1,25 @@
-# Cinema Engine v2
+# Floor 14 — independent animation engine
 
-A separately authored animation system, independent of the repository's earlier renderer and independent of HeyGen.
+This renderer was rebuilt after frame-by-frame inspection of the user's reference upload.
 
-The visual target is the uploaded vertical reference: dark navy/violet rooms, white round-headed stick figure acting, a separate long-limbed shadow creature, phone lock-screen and chat close-ups, corridor/door shots, bold uppercase captions and original suspense sound design.
+## Visual direction
+- Vertical 9:16 composition, 576x1024 source rendered at 30 fps and delivered at 1080x1920.
+- Slim ivory stick figure with charcoal outline, circular expressive face, bent limbs, amber rim accent, small backpack and red wrist detail.
+- Illustrated bedroom, emergency phone alert, high-rise exterior, overhead street, tiled bathroom, living room, power blackout and flashlight-lit hallway.
+- Top-left day/time/floor HUD; white uppercase captions with lime active-word emphasis; red rule banners and underline.
+- Vignette/spotlight, short fades, scene flicker and a glitch-style title card.
+- Original synthesized suspense drone, alert, siren, elevator chime, water, scrape, thud, power-down, footsteps, knocks and latch sounds, mixed under synthesized narration.
 
-Render on GitHub: open Actions, select Cinema Studio v2 — Reference Match, then Run workflow. The finished MP4 is uploaded as a workflow artifact. Changes under this folder also start a render automatically.
+## Render
+GitHub Actions runs automatically when this folder changes. The active story is:
+`cinema_engine_v2/stories/floor-14.json`
 
-Local run: install FFmpeg, then install cinema_engine_v2/requirements.txt and run python cinema_engine_v2/engine.py --project cinema_engine_v2/stories/night-03.json --output dist/Night_3_The_Other_Side.mp4.
+The MP4 artifact is named `floor-14-the-second-visitor`.
 
-Customize the narration, shot timings, captions, actions and audio cue positions in the story JSON. The style JSON documents the target visual rules.
+Local run:
+```bash
+python -m pip install -r cinema_engine_v2/requirements.txt
+python cinema_engine_v2/engine.py --project cinema_engine_v2/stories/floor-14.json --output dist/Floor_14_The_Second_Visitor.mp4
+```
 
-This is procedural 2D animation, not a video-generation model. It renders original character motion, scene composition, animated text, phone interfaces, narration and sound design frame by frame.
+This is original procedural 2D animation, not a generative video model. It recreates the reference's visual language and edit grammar while using a new story, original character art, narration and sound design.

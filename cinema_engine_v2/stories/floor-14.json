@@ -1,0 +1,223 @@
+{
+  "title": "FLOOR 14 — THE SECOND VISITOR",
+  "duration_seconds": 91,
+  "fps": 30,
+  "voice": {
+    "name": "en-US-GuyNeural",
+    "rate": "-8%",
+    "pitch": "-2Hz"
+  },
+  "narration": "At six forty two in the morning, Noah woke to an emergency alert. Stay inside. Keep away from the elevators. The message had no sender. Then the floor display outside his apartment began counting down. Fourteen. Thirteen. Twelve. The building intercom crackled. Rule one. Cover every mirror before sunset. Noah laughed, until his reflection kept moving after he turned away. Rule two. Keep the bathroom tap running. He filled the tub and heard something answer from the pipes. At eleven thirty, three slow knocks came from the hall. Rule three. Block your front door with something heavy. Noah shoved the bookcase against it. The power died. A thin beam from his flashlight crossed the living room. Someone was standing at the end of the corridor. Same height. Same clothes. Same backpack. His phone lit up with one final instruction. Rule four. Do not let it see your face. The figure raised its head. Noah's own voice whispered from the other side of the door. You can stop hiding. I'm already home. The intercom clicked. Floor fifteen. Doors opening. Day two.",
+  "sound_cues": [
+    {
+      "time": 1.3,
+      "type": "buzz",
+      "duration": 1.6
+    },
+    {
+      "time": 6.6,
+      "type": "alert",
+      "duration": 1.2
+    },
+    {
+      "time": 14.7,
+      "type": "siren",
+      "duration": 3.2
+    },
+    {
+      "time": 23.4,
+      "type": "elevator",
+      "duration": 1.3
+    },
+    {
+      "time": 34.2,
+      "type": "water",
+      "duration": 7
+    },
+    {
+      "time": 41.8,
+      "type": "scrape",
+      "duration": 2
+    },
+    {
+      "time": 47.8,
+      "type": "thud",
+      "duration": 0.9
+    },
+    {
+      "time": 53.6,
+      "type": "powerdown",
+      "duration": 1.7
+    },
+    {
+      "time": 60.2,
+      "type": "footsteps",
+      "duration": 1.8
+    },
+    {
+      "time": 67.5,
+      "type": "elevator",
+      "duration": 1.2
+    },
+    {
+      "time": 74.3,
+      "type": "knock",
+      "duration": 1.9
+    },
+    {
+      "time": 75.1,
+      "type": "knock",
+      "duration": 1.9
+    },
+    {
+      "time": 76,
+      "type": "knock",
+      "duration": 1.9
+    },
+    {
+      "time": 82.1,
+      "type": "buzz",
+      "duration": 1.5
+    },
+    {
+      "time": 86.2,
+      "type": "latch",
+      "duration": 1
+    },
+    {
+      "time": 88.6,
+      "type": "impact",
+      "duration": 1.2
+    }
+  ],
+  "scenes": [
+    {
+      "start": 0,
+      "end": 7,
+      "kind": "bedroom",
+      "day": "DAY 1",
+      "time": "6:42 AM",
+      "caption": "AN EMERGENCY ALERT",
+      "accent": "ALERT",
+      "caption_y": 850
+    },
+    {
+      "start": 7,
+      "end": 14,
+      "kind": "phone",
+      "caption": "STAY INSIDE",
+      "accent": "INSIDE",
+      "caption_y": 850
+    },
+    {
+      "start": 14,
+      "end": 23,
+      "kind": "city",
+      "day": "DAY 1",
+      "time": "6:43 AM",
+      "caption": "THE ELEVATORS STOPPED",
+      "accent": "STOPPED",
+      "caption_y": 850
+    },
+    {
+      "start": 23,
+      "end": 31,
+      "kind": "aerial",
+      "day": "DAY 1",
+      "time": "6:44 AM",
+      "rule": "RULE #1",
+      "rule_text": "COVER EVERY MIRROR",
+      "caption": "BEFORE SUNSET",
+      "accent": "SUNSET",
+      "caption_y": 850,
+      "flicker": true
+    },
+    {
+      "start": 31,
+      "end": 40,
+      "kind": "bathroom",
+      "day": "DAY 1",
+      "time": "8:12 AM",
+      "rule": "RULE #2",
+      "rule_text": "KEEP THE TAP RUNNING",
+      "caption": "LISTEN TO THE PIPES",
+      "accent": "PIPES",
+      "caption_y": 850
+    },
+    {
+      "start": 40,
+      "end": 49,
+      "kind": "living",
+      "day": "DAY 1",
+      "time": "11:30 AM",
+      "rule": "RULE #3",
+      "rule_text": "BLOCK THE FRONT DOOR",
+      "caption": "PUSH ANYTHING HEAVY",
+      "accent": "HEAVY",
+      "caption_y": 850
+    },
+    {
+      "start": 49,
+      "end": 57,
+      "kind": "city",
+      "day": "DAY 1",
+      "time": "8:14 PM",
+      "caption": "THE WHOLE BUILDING WENT DARK",
+      "accent": "DARK",
+      "caption_y": 850,
+      "flicker": true
+    },
+    {
+      "start": 57,
+      "end": 66,
+      "kind": "blackout",
+      "day": "DAY 1",
+      "time": "11:56 PM",
+      "caption": "A LIGHT MOVED DOWN THE HALL",
+      "accent": "HALL",
+      "caption_y": 850,
+      "vignette": true,
+      "spot_x": 330,
+      "spot_y": 490,
+      "spot_radius": 220,
+      "darkness": 180
+    },
+    {
+      "start": 66,
+      "end": 77,
+      "kind": "hallway",
+      "day": "DAY 1",
+      "time": "11:58 PM",
+      "caption": "SOMEONE WAS WAITING",
+      "accent": "WAITING",
+      "caption_y": 850,
+      "vignette": true,
+      "spot_x": 295,
+      "spot_y": 500,
+      "spot_radius": 275,
+      "darkness": 160
+    },
+    {
+      "start": 77,
+      "end": 85,
+      "kind": "reveal",
+      "day": "DAY 1",
+      "time": "11:59 PM",
+      "rule": "RULE #4",
+      "rule_text": "DON'T LET IT SEE YOU",
+      "caption": "IT HAD HIS BACKPACK",
+      "accent": "BACKPACK",
+      "caption_y": 850,
+      "vignette": true,
+      "spot_x": 288,
+      "spot_y": 520,
+      "spot_radius": 250,
+      "darkness": 120
+    },
+    {
+      "start": 85,
+      "end": 91,
+      "kind": "end"
+    }
+  ]
+}
