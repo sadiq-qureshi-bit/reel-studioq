@@ -1,0 +1,135 @@
+{
+  "title": "NIGHT 3 — THE OTHER SIDE",
+  "duration_seconds": 94,
+  "fps": 24,
+  "voice": {
+    "name": "en-US-GuyNeural",
+    "rate": "-7%",
+    "pitch": "-3Hz"
+  },
+  "narration": "At three twelve in the morning, Eli's phone lit up. It was a message from Mike, the neighbour across the hall. Are you awake? Eli typed back, why? Mike replied, don't open your door. Someone has been standing outside it for an hour. Eli looked through the peephole. The hallway was empty. He told Mike there was nobody there. A new message arrived. He's not standing anymore. He's crouching. Right below your peephole. Eli stepped away from the door. Then he heard a soft sound from the other side. Three slow knocks. He held his breath and raised one finger to his lips. His phone buzzed again. Mike sent a picture. It showed Eli's own front door, taken from the hallway. A white figure stood beside it. Same clothes. Same height. Same face. But Eli was still inside his apartment. The figure in the picture slowly turned toward the camera. Another message appeared. Don't make a sound. Then a voice came through the door. It sounded exactly like Eli. It whispered, you can open up now. The phone screen went black. For a moment, Eli saw his reflection. It was smiling. Then the lock turned by itself. The screen lit up one last time. See you tomorrow night. Three thirty-three. Night three. To be continued.",
+  "sound_cues": [
+    {
+      "time": 3.4,
+      "type": "buzz"
+    },
+    {
+      "time": 23,
+      "type": "buzz"
+    },
+    {
+      "time": 40.5,
+      "type": "knock"
+    },
+    {
+      "time": 57.1,
+      "type": "knock"
+    },
+    {
+      "time": 58,
+      "type": "knock"
+    },
+    {
+      "time": 59,
+      "type": "knock"
+    },
+    {
+      "time": 76.5,
+      "type": "hit"
+    },
+    {
+      "time": 88,
+      "type": "buzz"
+    }
+  ],
+  "scenes": [
+    {
+      "start": 0,
+      "end": 7,
+      "kind": "phone_lock",
+      "caption": "YOUR NEIGHBOUR ACROSS",
+      "accent": "NEIGHBOUR",
+      "caption_y": 790
+    },
+    {
+      "start": 7,
+      "end": 15,
+      "kind": "phone_lock",
+      "caption": "SOMEONE'S BEEN STANDING",
+      "accent": "STANDING",
+      "caption_y": 790
+    },
+    {
+      "start": 15,
+      "end": 24,
+      "kind": "hallway",
+      "action": "walk",
+      "caption": "OUTSIDE YOUR DOOR.",
+      "accent": "DOOR",
+      "flicker": true,
+      "caption_y": 790
+    },
+    {
+      "start": 24,
+      "end": 34,
+      "kind": "phone_chat",
+      "caption": "THERE'S NO ONE HERE.",
+      "accent": "NO ONE",
+      "caption_y": 810
+    },
+    {
+      "start": 34,
+      "end": 44,
+      "kind": "creature",
+      "action": "listen",
+      "caption": "HE'S NOT STANDING ANYMORE.",
+      "accent": "ANYMORE",
+      "flicker": true,
+      "caption_y": 795
+    },
+    {
+      "start": 44,
+      "end": 54,
+      "kind": "door",
+      "action": "listen",
+      "caption": "RIGHT BELOW YOUR PEEPHOLE.",
+      "accent": "PEEPHOLE",
+      "flicker": true,
+      "caption_y": 790
+    },
+    {
+      "start": 54,
+      "end": 64,
+      "kind": "knock",
+      "action": "knock",
+      "caption": "DON'T MAKE A SOUND.",
+      "accent": "SOUND",
+      "flicker": true,
+      "caption_y": 790
+    },
+    {
+      "start": 64,
+      "end": 75,
+      "kind": "hero",
+      "action": "shush",
+      "caption": "DON'T ANSWER.",
+      "accent": "ANSWER",
+      "caption_y": 790
+    },
+    {
+      "start": 75,
+      "end": 85,
+      "kind": "choice",
+      "caption": "WHICH DOOR IS IT?",
+      "accent": "DOOR",
+      "caption_y": 785
+    },
+    {
+      "start": 85,
+      "end": 94,
+      "kind": "end",
+      "caption": "",
+      "accent": ""
+    }
+  ]
+}
